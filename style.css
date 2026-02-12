@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background: url('background.jpg') center center/cover no-repeat fixed;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Screen 1 - Trái tim */
+#screen1 {
+    background: radial-gradient(circle at center, rgba(20, 30, 60, 0.9), rgba(10, 15, 30, 0.95));
+}
+
+.heart-container {
+    position: relative;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart {
+    font-size: 120px;
+    text-align: center;
+    filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.8));
+    animation: pulse 1.5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.heart-container:hover .heart {
+    transform: scale(1.2);
+}
+
+.heart-container.burst {
+    animation: none;
+}
+
+.heart-container.burst .heart {
+    animation: heartBurst 0.8s ease-out forwards;
+}
+
+@keyframes heartBurst {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.8));
+    }
+    50% {
+        transform: scale(1.5);
+        filter: drop-shadow(0 0 60px rgba(255, 100, 100, 1)) drop-shadow(0 0 80px rgba(255, 50, 150, 0.8));
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+        filter: drop-shadow(0 0 100px rgba(255, 100, 100, 1));
+    }
+}
+
+.heart-particle {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: particleBurst 1s ease-out forwards;
+}
+
+@keyframes particleBurst {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(calc(var(--tx) * 0.5), calc(var(--ty) * 0.5)) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 50px;
+    color: white;
+    opacity: 0.7;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Screen Loading */
+#screen-loading {
+    background: radial-gradient(circle at center, rgba(20, 30, 60, 0.9), rgba(10, 15, 30, 0.95));
+}
+
+.loading-container {
+    text-align: center;
+    padding: 50px 40px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.loading-title {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px rgba(255, 100, 150, 0.8);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(255, 100, 150, 0.8), 0 0 30px rgba(255, 100, 150, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 100, 150, 1), 0 0 50px rgba(255, 100, 150, 0.8);
+    }
+}
+
+.progress-bar-container {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 25px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 100, 150, 0.5);
+    box-shadow: 0 0 20px rgba(255, 100, 150, 0.3);
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b9d, #ffc1e3, #ff6b9d);
+    background-size: 200% 100%;
+    animation: progressGradient 2s ease infinite;
+    border-radius: 25px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 100, 150, 0.6);
+}
+
+@keyframes progressGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.loading-message {
+    color: #ffc1e3;
+    font-size: 20px;
+    margin-top: 20px;
+    min-height: 30px;
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(255, 100, 150, 0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Screen 2 - Chữ rơi */
+#screen2 {
+    background: radial-gradient(circle at center, rgba(20, 30, 60, 0.8), rgba(10, 15, 30, 0.9));
+}
+
+#falling-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0 10px;
+}
+
+.falling-item {
+    position: absolute;
+    font-size: 20px !important;
+    color: #ff69b4;
+    font-weight: 500;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+    animation: fallWithZoom linear forwards;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.falling-icon {
+    font-size: 24px;
+}
+
+.falling-petal {
+    font-size: 28px;
+    filter: drop-shadow(0 0 8px rgba(255, 192, 203, 0.8));
+}
+
+@keyframes fallWithZoom {
+    0% {
+        transform: translateX(-50%) translateY(-100px) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 1;
+    }
+    25% {
+        transform: translateX(-50%) translateY(25vh) scale(0.8);
+    }
+    50% {
+        transform: translateX(-50%) translateY(50vh) scale(1.1);
+    }
+    75% {
+        transform: translateX(-50%) translateY(75vh) scale(0.9);
+    }
+    100% {
+        transform: translateX(-50%) translateY(calc(100vh + 100px)) scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* Animation cũ: giữ lại để fallback */
+@keyframes fall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(calc(100vh + 100px));
+        opacity: 0.8;
+    }
+}
+
+.center-text {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    animation: fadeInScale 1s ease-out;
+    padding: 50px 70px;
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.15), rgba(255, 20, 147, 0.1));
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.valentine-frame {
+    border: 4px solid;
+    border-image: linear-gradient(45deg, #ff69b4, #ff1493, #ff6eb4, #ff69b4) 1;
+    position: relative;
+}
+
+.valentine-frame::before,
+.valentine-frame::after {
+    content: '❤️';
+    position: absolute;
+    font-size: 45px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    z-index: 11;
+}
+
+.valentine-frame::before {
+    top: -25px;
+    left: -25px;
+}
+
+.valentine-frame::after {
+    bottom: -25px;
+    right: -25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.center-text h1 {
+    font-size: 80px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    animation: glow 2s ease-in-out infinite;
+    font-weight: 700;
+}
+
+.center-text p {
+    font-size: 38px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+@keyframes fadeInScale {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    }
+    50% {
+        text-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 60px rgba(255, 105, 180, 0.8);
+    }
+}
+
+/* Hiệu ứng particles nền */
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Trái tim lơ lửng */
+.floating-heart {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(var(--random-x, 0) * 50px)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Canvas cho sparkles */
+#sparkles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Responsive cho màn hình di động */
+@media screen and (max-width: 768px) {
+    .heart {
+        font-size: 80px;
+    }
+    
+    .play-button {
+        font-size: 35px;
+    }
+    
+    .center-text h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+    
+    .center-text p {
+        font-size: 18px;
+    }
+    
+    .center-text {
+        padding: 30px 40px;
+    }
+    
+    .valentine-frame::before,
+    .valentine-frame::after {
+        font-size: 32px;
+    }
+    
+    .valentine-frame::before {
+        top: -18px;
+        left: -18px;
+    }
+    
+    .valentine-frame::after {
+        bottom: -18px;
+        right: -18px;
+    }
+    
+    .falling-item {
+        font-size: 12px;
+        white-space: normal;
+        max-width: 90vw;
+        word-wrap: break-word;
+    }
+    
+    .falling-icon {
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .heart {
+        font-size: 60px;
+    }
+    
+    .play-button {
+        font-size: 25px;
+    }
+    
+    .center-text h1 {
+        font-size: 28px;
+    }
+    
+    .center-text p {
+        font-size: 16px;
+    }
+    
+    .center-text {
+        padding: 20px 30px;
+    }
+    
+    .valentine-frame {
+        border-width: 3px;
+    }
+    
+    .valentine-frame::before,
+    .valentine-frame::after {
+        font-size: 26px;
+    }
+    
+    .valentine-frame::before {
+        top: -15px;
+        left: -15px;
+    }
+    
+    .valentine-frame::after {
+        bottom: -15px;
+        right: -15px;
+    }
+    
+    .falling-item {
+        font-size: 11px;
+        max-width: 85vw;
+    }
+    
+    .falling-icon {
+        font-size: 16px;
+    }
+}

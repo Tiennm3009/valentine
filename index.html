@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Screen 1: Trái tim ban đầu -->
+    <div id="screen1" class="screen active">
+        <div class="heart-container">
+            <div class="heart" id="mainHeart">❤️</div>
+        </div>
+    </div>
+
+    <!-- Screen Loading -->
+    <div id="screen-loading" class="screen">
+        <div class="loading-container valentine-frame">
+            <h2 class="loading-title">💕 Đang tải tình yêu 💕</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <span class="progress-text" id="progressText"></span>
+            </div>
+            <p class="loading-message" id="loadingMessage">Đang khởi động trái tim…</p>
+        </div>
+    </div>
+
+    <!-- Screen 2: Chữ và icon rơi -->
+    <div id="screen2" class="screen">
+        <div id="falling-container"></div>
+        <canvas id="sparkles-canvas"></canvas>
+        <div class="center-text valentine-frame">
+            <h1>Twan ơi</h1>
+            <p>❤️ Anh yêu em nhiều lắm ❤️</p>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html> 
